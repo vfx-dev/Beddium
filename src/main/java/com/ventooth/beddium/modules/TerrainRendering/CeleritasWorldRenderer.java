@@ -42,7 +42,6 @@ import org.embeddedt.embeddium.impl.render.chunk.lists.ChunkRenderList;
 import org.embeddedt.embeddium.impl.render.chunk.lists.SortedRenderLists;
 import org.embeddedt.embeddium.impl.render.chunk.map.ChunkTracker;
 import org.embeddedt.embeddium.impl.render.chunk.map.ChunkTrackerHolder;
-import org.embeddedt.embeddium.impl.render.chunk.shader.ChunkShaderFogComponent;
 import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
 import org.embeddedt.embeddium.impl.render.viewport.CameraTransform;
 import org.embeddedt.embeddium.impl.render.viewport.Viewport;
@@ -95,6 +94,12 @@ public class CeleritasWorldRenderer {
         }
 
         return instance;
+    }
+
+    public void setPlayerEdit(boolean playerEdit) {
+        if (this.renderSectionManager != null) {
+            this.renderSectionManager.setPlayerEdit(playerEdit);
+        }
     }
 
     public static ChunkTracker createChunkTracker() {

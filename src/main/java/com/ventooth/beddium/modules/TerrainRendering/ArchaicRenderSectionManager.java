@@ -52,6 +52,7 @@ import net.minecraft.world.chunk.Chunk;
 public class ArchaicRenderSectionManager extends RenderSectionManager {
     private final WorldClient world;
     private final boolean alwaysDeferChunkUpdates;
+    private boolean playerEdit;
 
     public ArchaicRenderSectionManager(RenderPassConfiguration<?> configuration, WorldClient world, int renderDistance, CommandList commandList, int minSection, int maxSection, int requestedThreads, boolean alwaysDeferChunkUpdates) {
         super(configuration, () -> new ArchaicChunkBuildContext(world, configuration), CompatibleChunkRenderer::get, renderDistance, commandList, minSection, maxSection,
@@ -138,6 +139,11 @@ public class ArchaicRenderSectionManager extends RenderSectionManager {
     }
 
     @Override
+    protected void scheduleSectionForRebuild(int x, int y, int z, boolean important) {
+        super.scheduleSectionForRebuild(x, y, z, important || this.playerEdit);
+    }
+
+    @Override
     protected @Nullable ChunkBuilderTask<ChunkBuildOutput> createRebuildTask(RenderSection render, int frame) {
         if (isSectionVisuallyEmpty(render.getChunkX(), render.getChunkY(), render.getChunkZ())) {
             return null;
@@ -146,9 +152,13 @@ public class ArchaicRenderSectionManager extends RenderSectionManager {
         return ChunkTaskRegistry.getProvider().createRebuildTask(render, frame, cameraPosition);
     }
 
+    public void setPlayerEdit(boolean playerEdit) {
+        this.playerEdit = playerEdit;
+    }
+
     @Override
     protected boolean allowImportantRebuilds() {
-        return alwaysDeferChunkUpdates;
+        return alwaysDeferChunkUpdates || this.playerEdit;
     }
 
     @Override
