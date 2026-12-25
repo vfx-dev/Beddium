@@ -178,6 +178,15 @@ public final class TerrainRenderingConfig {
     @Config.DefaultBoolean(true)
     public static boolean FogOcclusionCulling;
 
+    @Config.Name("RasterOcclusionCulling")
+    @Config.Comment({
+            "CPU-Side Raster Occlusion culling",
+            "Constant but small performance cost for higher culling granularity.",
+    })
+    @Config.LangKey("config.beddium.terrainrendering.RasterOcclusionCulling")
+    @Config.DefaultBoolean(true)
+    public static boolean RasterOcclusionCulling;
+
     public enum DrawModeEnum {
         Vanilla,
         Fast

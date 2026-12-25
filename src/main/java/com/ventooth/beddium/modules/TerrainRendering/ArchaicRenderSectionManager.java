@@ -91,7 +91,7 @@ public class ArchaicRenderSectionManager extends RenderSectionManager {
 
     @Override
     protected boolean useRasterOcclusionCulling() {
-        return true; // TODO [2.6.0-dev.3]: Toggle for new occlusion culling
+        return TerrainRenderingConfig.RasterOcclusionCulling;
     }
 
     @Override

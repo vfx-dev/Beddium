@@ -22,6 +22,7 @@
 
 package com.ventooth.beddium.modules.TerrainRendering.ext;
 
+import org.joml.Matrix4f;
 import org.joml.Vector3d;
 
 import net.minecraft.client.renderer.culling.ICamera;
@@ -41,4 +42,6 @@ public interface FrustrumExt {
     boolean beddium$isBoxInFrustum(double minX, double minY, double minZ, double maxX, double maxY, double maxZ);
 
     Vector3d beddium$getPosition();
+
+    Matrix4f beddium$viewProjection();
 }

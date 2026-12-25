@@ -23,6 +23,7 @@
 package com.ventooth.beddium.mixin.mixins.client.TerrainRendering.compat.ichundoors;
 
 import com.ventooth.beddium.modules.TerrainRendering.ext.FrustrumExt;
+import org.joml.Matrix4f;
 import org.joml.Vector3d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -51,5 +52,12 @@ public abstract class FrustrumMixin implements FrustrumExt {
     @Override
     public Vector3d beddium$getPosition() {
         return new Vector3d(this.xPosition, this.yPosition, this.zPosition);
+    }
+
+    @Override
+    public Matrix4f beddium$viewProjection() {
+        return new Matrix4f().set(this.clippingHelper.projectionMatrix)
+                             .mul(new Matrix4f().set(this.clippingHelper.modelviewMatrix)
+                                                .setTranslation(0F, 0F, 0F));
     }
 }
