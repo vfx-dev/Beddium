@@ -80,11 +80,6 @@ public class ArchaicRenderSectionManager extends RenderSectionManager {
     }
 
     @Override
-    protected boolean shouldRespectUpdateTaskQueueSizeLimit() {
-        return true;
-    }
-
-    @Override
     protected boolean useFogOcclusion() {
         return TerrainRenderingConfig.FogOcclusionCulling;
     }
