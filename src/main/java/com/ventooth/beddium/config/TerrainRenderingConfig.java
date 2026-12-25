@@ -180,7 +180,7 @@ public final class TerrainRenderingConfig {
 
     @Config.Name("RasterOcclusionCulling")
     @Config.Comment({
-            "CPU-Side Raster Occlusion culling",
+            "CPU-Side Raster Chunk Occlusion Culling",
             "Constant but small performance cost for higher culling granularity.",
     })
     @Config.LangKey("config.beddium.terrainrendering.RasterOcclusionCulling")
