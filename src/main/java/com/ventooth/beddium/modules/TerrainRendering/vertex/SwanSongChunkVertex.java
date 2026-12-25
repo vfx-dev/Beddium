@@ -35,6 +35,7 @@ import org.embeddedt.embeddium.impl.gl.tessellation.TessellationBinding;
 import org.embeddedt.embeddium.impl.render.chunk.LocalSectionIndex;
 import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
 import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexEncoder;
+import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexLayout;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL20;
@@ -67,6 +68,7 @@ final class SwanSongChunkVertex implements CompatibleChunkVertex {
                                                                       .addElement("EDGETEXURE", 72, GlVertexAttributeFormat.FLOAT, 2, false, false)
                                                                       .build();
 
+    public static final ChunkVertexLayout LAYOUT = ChunkVertexLayout.of(VERTEX_FORMAT);
 
     // pos + uv + color + brightness + entityData + normal + tangent + midtexture + edgetexture
     private static final int RAWBUF_STRIDE = 3 + 2 + 1 + 1 + 2 + 3 + 4 + 2 + 2;
@@ -199,23 +201,27 @@ final class SwanSongChunkVertex implements CompatibleChunkVertex {
     }
 
     @Override
-    public GlVertexFormat getVertexFormat() {
-        return VERTEX_FORMAT;
+    public ChunkVertexLayout getLayout() {
+        return LAYOUT;
     }
 
     @Override
     public ChunkVertexEncoder createEncoder() {
-        return (ptr, material, baseVertex, sectionIndex) -> {
-            if (baseVertex instanceof Vertex vertex) {
-                encode(ptr, material, vertex, sectionIndex);
-                return ptr + ATTRIB_STRIDE;
+        return (ptr, material, vertices, sectionIndex) -> {
+            for (val baseVertex : vertices) {
+                if (baseVertex instanceof SwanSongChunkVertex.Vertex vertex) {
+                    encode(ptr, material, vertex, sectionIndex);
+                    ptr += ATTRIB_STRIDE;
+                    continue;
+                }
+                if (baseVertex == null) {
+                    throw new NullPointerException("Cannot encode null vertex");
+                }
+                val expected = SwanSongChunkVertex.Vertex.class.getName();
+                val actual = baseVertex.getClass().getName();
+                throw new IllegalArgumentException("Wrong vertex type, expected: %s got: %s".formatted(expected, actual));
             }
-            if (baseVertex == null) {
-                throw new NullPointerException("Cannot encode null vertex");
-            }
-            val expected = Vertex.class.getName();
-            val actual = baseVertex.getClass().getName();
-            throw new IllegalArgumentException("Wrong vertex type, expected: %s got: %s".formatted(expected, actual));
+            return ptr;
         };
     }
 

@@ -52,21 +52,6 @@ public sealed interface CompatibleChunkVertex extends ChunkVertexType permits De
         }
     }
 
-    @Override
-    default float getPositionScale() {
-        return 1F;
-    }
-
-    @Override
-    default float getPositionOffset() {
-        return 0F;
-    }
-
-    @Override
-    default float getTextureScale() {
-        return 1F;
-    }
-
     /**
      * @return Stride in {@code byte} for the {@link GlVertexFormat}
      */
@@ -76,6 +61,11 @@ public sealed interface CompatibleChunkVertex extends ChunkVertexType permits De
      * @return Stride in {@code int} for the {@link Tessellator#rawBuffer}
      */
     int rawBufStride();
+
+    @Override
+    default String getShaderLibrary() {
+        return "sodium:include/vertex_format/vanilla_like.glsl";// TODO [2.6.0-dev.3]: What put here?
+    }
 
     CompatibleChunkVertex.Vertex[] uninitializedQuad();
 

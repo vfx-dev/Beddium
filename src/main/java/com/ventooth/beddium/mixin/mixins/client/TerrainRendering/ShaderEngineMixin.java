@@ -79,7 +79,7 @@ public abstract class ShaderEngineMixin {
             val renderList = renderListIterator.next();
 
             val renderRegion = renderList.getRegion();
-            val renderSectionIterator = renderList.sectionsWithGeometryIterator(false);
+            val renderSectionIterator = renderList.sectionsWithGeometryIterator();
 
             if (renderSectionIterator == null) {
                 continue;

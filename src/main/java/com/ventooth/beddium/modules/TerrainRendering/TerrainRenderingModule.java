@@ -37,11 +37,9 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.val;
 import org.embeddedt.embeddium.api.util.ColorABGR;
-import org.embeddedt.embeddium.impl.gl.device.GLRenderDevice;
 import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
 import org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevel;
 import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL15;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.launchwrapper.Launch;
@@ -62,10 +60,6 @@ public final class TerrainRenderingModule {
     public static boolean DEBUG_WIREFRAME_MODE = false;
 
     public static void init() {
-        GLRenderDevice.VANILLA_STATE_RESETTER = () -> {
-            GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, 0);
-        };
-
         if (ModuleConfig.Debug || (Boolean) Launch.blackboard.get("fml.deobfuscatedEnvironment")) {
             ClientCommandHandler.instance.registerCommand(new TogglePassCommand());
             ClientCommandHandler.instance.registerCommand(new ToggleWireframeCommand());

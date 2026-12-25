@@ -178,6 +178,24 @@ public final class TerrainRenderingConfig {
     @Config.DefaultBoolean(true)
     public static boolean FogOcclusionCulling;
 
+    @Config.Name("RasterOcclusionCulling")
+    @Config.Comment({
+            "CPU-Side Raster Chunk Occlusion Culling",
+            "Constant but small performance cost for higher culling granularity.",
+    })
+    @Config.LangKey("config.beddium.terrainrendering.RasterOcclusionCulling")
+    @Config.DefaultBoolean(true)
+    public static boolean RasterOcclusionCulling;
+
+    @Config.Name("InstantPlayerEdits")
+    @Config.Comment({
+            "Makes chunks edited by players update immediately",
+            "You almost always want this on, unless you're mining using huge AoE tools.",
+    })
+    @Config.LangKey("config.beddium.terrainrendering.InstantPlayerEdits")
+    @Config.DefaultBoolean(true)
+    public static boolean InstantPlayerEdits;
+
     public enum DrawModeEnum {
         Vanilla,
         Fast

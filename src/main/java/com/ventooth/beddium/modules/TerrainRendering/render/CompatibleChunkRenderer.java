@@ -23,22 +23,21 @@
 package com.ventooth.beddium.modules.TerrainRendering.render;
 
 import com.ventooth.beddium.Compat;
-import com.ventooth.beddium.config.TerrainRenderingConfig;
+import com.ventooth.beddium.modules.TerrainRendering.fog.FogStateService;
 import com.ventooth.beddium.modules.TerrainRendering.vertex.CompatibleChunkVertex;
 import lombok.val;
 import org.embeddedt.embeddium.impl.gl.array.GlVertexArray;
 import org.embeddedt.embeddium.impl.gl.device.CommandList;
 import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
+import org.embeddedt.embeddium.impl.gl.state.GlStateService;
 import org.embeddedt.embeddium.impl.gl.tessellation.GlTessellation;
 import org.embeddedt.embeddium.impl.render.chunk.DefaultChunkRenderer;
 import org.embeddedt.embeddium.impl.render.chunk.RenderPassConfiguration;
-import org.embeddedt.embeddium.impl.render.chunk.multidraw.DirectMultiDrawEmitter;
-import org.embeddedt.embeddium.impl.render.chunk.multidraw.IndirectMultiDrawEmitter;
 import org.embeddedt.embeddium.impl.render.chunk.region.RenderRegion;
 
 public abstract sealed class CompatibleChunkRenderer extends DefaultChunkRenderer permits SodiumChunkRenderer, SwanSongChunkRenderer {
     CompatibleChunkRenderer(RenderDevice device, RenderPassConfiguration<?> renderPassConfiguration) {
-        super(device, renderPassConfiguration, TerrainRenderingConfig.UseMultiDrawIndirect ? new IndirectMultiDrawEmitter() : new DirectMultiDrawEmitter());
+        super(device, renderPassConfiguration, FogStateService.INSTANCE, GlStateService.UNCACHED);
     }
 
     public static CompatibleChunkRenderer get(RenderDevice device, RenderPassConfiguration<?> renderPassConfiguration) {

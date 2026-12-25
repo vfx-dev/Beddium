@@ -359,6 +359,10 @@ public abstract class SimpleChunkBuilderMeshingTask extends ChunkBuilderTask<Chu
             renderData.visibilityData = ((MEGASectionVisibilityBuilder) occluder).computeVisibilityEncoding();
         } else {
             renderData.visibilityData = ((SectionVisibilityBuilder) occluder).computeVisibilityEncoding();
+
+            if (TerrainRenderingConfig.RasterOcclusionCulling) {
+                renderData.occluderBoxes = ((SectionVisibilityBuilder) occluder).computeOccluderBoxes();
+            }
         }
 
         incrementChunkUpdateCounter();

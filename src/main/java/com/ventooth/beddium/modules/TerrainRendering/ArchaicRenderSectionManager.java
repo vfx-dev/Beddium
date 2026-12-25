@@ -28,6 +28,7 @@ import com.ventooth.beddium.config.TerrainRenderingConfig;
 import com.ventooth.beddium.modules.ConservativeAnimatedTextures.ConservativeAnimatedTexturesModule;
 import com.ventooth.beddium.modules.MEGAChunks.MegaChunkMetadata;
 import com.ventooth.beddium.modules.TerrainRendering.compile.ArchaicChunkBuildContext;
+import com.ventooth.beddium.modules.TerrainRendering.fog.FogStateService;
 import com.ventooth.beddium.modules.TerrainRendering.render.CompatibleChunkRenderer;
 import lombok.val;
 import org.embeddedt.embeddium.impl.gl.device.CommandList;
@@ -36,6 +37,7 @@ import org.embeddedt.embeddium.impl.render.chunk.RenderSection;
 import org.embeddedt.embeddium.impl.render.chunk.RenderSectionManager;
 import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildOutput;
 import org.embeddedt.embeddium.impl.render.chunk.compile.tasks.ChunkBuilderTask;
+import org.embeddedt.embeddium.impl.render.chunk.fog.FogService;
 import org.embeddedt.embeddium.impl.render.chunk.lists.SectionTicker;
 import org.embeddedt.embeddium.impl.render.chunk.lists.SortedRenderLists;
 import org.embeddedt.embeddium.impl.render.chunk.occlusion.AsyncOcclusionMode;
@@ -50,6 +52,7 @@ import net.minecraft.world.chunk.Chunk;
 public class ArchaicRenderSectionManager extends RenderSectionManager {
     private final WorldClient world;
     private final boolean alwaysDeferChunkUpdates;
+    private boolean playerEdit;
 
     public ArchaicRenderSectionManager(RenderPassConfiguration<?> configuration, WorldClient world, int renderDistance, CommandList commandList, int minSection, int maxSection, int requestedThreads, boolean alwaysDeferChunkUpdates) {
         super(configuration, () -> new ArchaicChunkBuildContext(world, configuration), CompatibleChunkRenderer::get, renderDistance, commandList, minSection, maxSection,
@@ -78,13 +81,13 @@ public class ArchaicRenderSectionManager extends RenderSectionManager {
     }
 
     @Override
-    protected boolean shouldRespectUpdateTaskQueueSizeLimit() {
-        return true;
+    protected boolean useFogOcclusion() {
+        return TerrainRenderingConfig.FogOcclusionCulling;
     }
 
     @Override
-    protected boolean useFogOcclusion() {
-        return TerrainRenderingConfig.FogOcclusionCulling;
+    protected boolean useRasterOcclusionCulling() {
+        return TerrainRenderingConfig.RasterOcclusionCulling;
     }
 
     @Override
@@ -99,6 +102,11 @@ public class ArchaicRenderSectionManager extends RenderSectionManager {
         useOcclusionCulling = !spectator || !this.world.getBlock(camBlockPos.x(), camBlockPos.y(), camBlockPos.z()).isOpaqueCube();
 
         return useOcclusionCulling;
+    }
+
+    @Override
+    public FogService getFogService() {
+        return FogStateService.INSTANCE;
     }
 
     @Override
@@ -131,6 +139,11 @@ public class ArchaicRenderSectionManager extends RenderSectionManager {
     }
 
     @Override
+    protected void scheduleSectionForRebuild(int x, int y, int z, boolean important) {
+        super.scheduleSectionForRebuild(x, y, z, important || this.playerEdit);
+    }
+
+    @Override
     protected @Nullable ChunkBuilderTask<ChunkBuildOutput> createRebuildTask(RenderSection render, int frame) {
         if (isSectionVisuallyEmpty(render.getChunkX(), render.getChunkY(), render.getChunkZ())) {
             return null;
@@ -139,9 +152,13 @@ public class ArchaicRenderSectionManager extends RenderSectionManager {
         return ChunkTaskRegistry.getProvider().createRebuildTask(render, frame, cameraPosition);
     }
 
+    public void setPlayerEdit(boolean playerEdit) {
+        this.playerEdit = playerEdit;
+    }
+
     @Override
     protected boolean allowImportantRebuilds() {
-        return alwaysDeferChunkUpdates;
+        return alwaysDeferChunkUpdates || this.playerEdit;
     }
 
     @Override

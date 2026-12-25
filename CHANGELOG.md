@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.3.0] - 2026-12-25
+
+### Changed
+
+- Updated to Celeritas Core 2.6.0-dev.3
+
+### Added
+
+- Raster Chunk Occlusion Culling (from new celery)
+- Instant block breaking option (no ghost blocks??)
+
+### Fixed
+
+- Certain config options not applying
+
 ## [1.2.5] - 2026-07-13
 
 ### Added

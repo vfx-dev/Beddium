@@ -29,6 +29,7 @@ import com.ventooth.beddium.modules.TerrainRendering.ext.RenderGlobalExt;
 import com.ventooth.beddium.modules.TerrainRendering.fog.FogGL;
 import com.ventooth.beddium.modules.TerrainRendering.fog.FogHandler;
 import com.ventooth.beddium.modules.TerrainRendering.fog.FogState;
+import com.ventooth.beddium.modules.TerrainRendering.fog.FogStateService;
 import lombok.Getter;
 import lombok.val;
 import org.embeddedt.embeddium.impl.common.util.NativeBuffer;
@@ -41,7 +42,6 @@ import org.embeddedt.embeddium.impl.render.chunk.lists.ChunkRenderList;
 import org.embeddedt.embeddium.impl.render.chunk.lists.SortedRenderLists;
 import org.embeddedt.embeddium.impl.render.chunk.map.ChunkTracker;
 import org.embeddedt.embeddium.impl.render.chunk.map.ChunkTrackerHolder;
-import org.embeddedt.embeddium.impl.render.chunk.shader.ChunkShaderFogComponent;
 import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
 import org.embeddedt.embeddium.impl.render.viewport.CameraTransform;
 import org.embeddedt.embeddium.impl.render.viewport.Viewport;
@@ -94,6 +94,12 @@ public class CeleritasWorldRenderer {
         }
 
         return instance;
+    }
+
+    public void setPlayerEdit(boolean playerEdit) {
+        if (this.renderSectionManager != null) {
+            this.renderSectionManager.setPlayerEdit(playerEdit);
+        }
     }
 
     public static ChunkTracker createChunkTracker() {
@@ -220,7 +226,7 @@ public class CeleritasWorldRenderer {
 
         float pitch = viewEntity.rotationPitch;
         float yaw = viewEntity.rotationYaw;
-        float fogDistance = ChunkShaderFogComponent.FOG_SERVICE.getFogCutoff();
+        float fogDistance = FogStateService.INSTANCE.getFogCutoff();
 
         boolean dirty = x != this.lastCameraX || y != this.lastCameraY || z != this.lastCameraZ || pitch != this.lastCameraPitch || yaw != this.lastCameraYaw ||
                         fogDistance != this.lastFogDistance;

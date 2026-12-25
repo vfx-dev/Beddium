@@ -51,7 +51,7 @@ final class SodiumChunkRenderer extends CompatibleChunkRenderer {
         try {
             var builder = GlProgram.builder("beddium:chunk_shader").attachShader(vertShader).attachShader(fragShader);
             int i = 0;
-            for (var attr : options.pass().vertexType().getVertexFormat().getAttributes()) {
+            for (var attr : options.pass().vertexType().getLayout().vertex().getAttributes()) {
                 builder.bindAttribute(attr.getName(), i++);
             }
             builder.bindFragmentData("fragColor", ChunkShaderBindingPoints.FRAG_COLOR);

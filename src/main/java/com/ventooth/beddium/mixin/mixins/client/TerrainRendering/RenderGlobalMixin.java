@@ -220,7 +220,7 @@ public abstract class RenderGlobalMixin implements RenderGlobalExt {
 
     @Unique
     private static Viewport celeritas$createViewport(FrustrumExt frustrum) {
-        return new Viewport(frustrum::beddium$isBoxInFrustum, frustrum.beddium$getPosition());
+        return new Viewport(frustrum::beddium$isBoxInFrustum, frustrum.beddium$getPosition(), frustrum.beddium$viewProjection());
     }
 
     /**

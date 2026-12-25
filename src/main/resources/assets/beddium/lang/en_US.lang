@@ -50,3 +50,9 @@ config.beddium.terrainrendering.AsyncOcclusionCulling.tooltip=Asynchronous Chunk
 
 config.beddium.terrainrendering.FogOcclusionCulling=Fog Occlusion Culling
 config.beddium.terrainrendering.FogOcclusionCulling.tooltip=Fog Chunk Occlusion Culling\nDisable this if you can see chunks popping in and out past the fog cutoff,\nsuch as with certain biome or cave mods when using shaders.
+
+config.beddium.terrainrendering.RasterOcclusionCulling=Raster Occlusion Culling
+config.beddium.terrainrendering.RasterOcclusionCulling.tooltip=CPU-Side Raster Chunk Occlusion Culling\nConstant but small performance cost for higher culling granularity.
+
+config.beddium.terrainrendering.InstantPlayerEdits=Instant Player Edits
+config.beddium.terrainrendering.InstantPlayerEdits.tooltip=Makes chunks edited by players update immediately\nYou almost always want this on, unless you're mining using huge AoE tools.
