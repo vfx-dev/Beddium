@@ -31,6 +31,8 @@ import org.embeddedt.embeddium.impl.render.chunk.shader.ChunkFogMode;
  */
 @NoArgsConstructor
 public final class FogStateService implements FogService {
+    public static final FogStateService INSTANCE = new FogStateService();
+
     @Override
     public float getFogEnd() {
         return FogState.end;

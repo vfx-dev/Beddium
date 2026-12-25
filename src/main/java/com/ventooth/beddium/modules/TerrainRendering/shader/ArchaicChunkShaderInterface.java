@@ -23,8 +23,10 @@
 package com.ventooth.beddium.modules.TerrainRendering.shader;
 
 import com.ventooth.beddium.Compat;
+import com.ventooth.beddium.modules.TerrainRendering.fog.FogStateService;
 import org.embeddedt.embeddium.impl.gl.shader.ShaderBindingContext;
 import org.embeddedt.embeddium.impl.gl.shader.uniform.GlUniformInt;
+import org.embeddedt.embeddium.impl.render.chunk.shader.ChunkShaderEnvironment;
 import org.embeddedt.embeddium.impl.render.chunk.shader.ChunkShaderOptions;
 import org.embeddedt.embeddium.impl.render.chunk.shader.DefaultChunkShaderInterface;
 import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
@@ -35,7 +37,7 @@ public class ArchaicChunkShaderInterface extends DefaultChunkShaderInterface {
     private GlUniformInt lightTexB;
 
     public ArchaicChunkShaderInterface(ShaderBindingContext context, ChunkShaderOptions options) {
-        super(context, options);
+        super(context, options, new ChunkShaderEnvironment(FogStateService.INSTANCE));
 
         if (Compat.rpleInstalled()) {
             // TODO: Uniforms SHOULD NOT HARD FAIL

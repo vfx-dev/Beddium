@@ -29,6 +29,7 @@ import org.embeddedt.embeddium.impl.gl.attribute.GlVertexAttributeFormat;
 import org.embeddedt.embeddium.impl.gl.attribute.GlVertexFormat;
 import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
 import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexEncoder;
+import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexLayout;
 import org.lwjgl.system.MemoryUtil;
 
 import java.util.Map;
@@ -54,6 +55,7 @@ final class RPLEChunkVertex implements CompatibleChunkVertex {
                                                                       .addElement("a_LightCoord_g", 28, GlVertexAttributeFormat.UNSIGNED_INT, 1, false, true)
                                                                       .addElement("a_LightCoord_b", 32, GlVertexAttributeFormat.UNSIGNED_INT, 1, false, true)
                                                                       .build();
+    public static final ChunkVertexLayout LAYOUT = ChunkVertexLayout.of(VERTEX_FORMAT);
 
     private static final int RAWBUF_STRIDE = 8 + 2;
 
@@ -100,23 +102,27 @@ final class RPLEChunkVertex implements CompatibleChunkVertex {
     }
 
     @Override
-    public GlVertexFormat getVertexFormat() {
-        return VERTEX_FORMAT;
+    public ChunkVertexLayout getLayout() {
+        return LAYOUT;
     }
 
     @Override
     public ChunkVertexEncoder createEncoder() {
-        return (ptr, material, baseVertex, sectionIndex) -> {
-            if (baseVertex instanceof RPLEChunkVertex.Vertex vertex) {
-                encode(ptr, material, vertex, sectionIndex);
-                return ptr + ATTRIB_STRIDE;
+        return (ptr, material, vertices, sectionIndex) -> {
+            for (val baseVertex : vertices) {
+                if (baseVertex instanceof RPLEChunkVertex.Vertex vertex) {
+                    encode(ptr, material, vertex, sectionIndex);
+                    ptr += ATTRIB_STRIDE;
+                    continue;
+                }
+                if (baseVertex == null) {
+                    throw new NullPointerException("Cannot encode null vertex");
+                }
+                val expected = RPLEChunkVertex.Vertex.class.getName();
+                val actual = baseVertex.getClass().getName();
+                throw new IllegalArgumentException("Wrong vertex type, expected: %s got: %s".formatted(expected, actual));
             }
-            if (baseVertex == null) {
-                throw new NullPointerException("Cannot encode null vertex");
-            }
-            val expected = RPLEChunkVertex.Vertex.class.getName();
-            val actual = baseVertex.getClass().getName();
-            throw new IllegalArgumentException("Wrong vertex type, expected: %s got: %s".formatted(expected, actual));
+            return ptr;
         };
     }
 
