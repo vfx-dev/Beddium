@@ -30,13 +30,13 @@ import org.embeddedt.embeddium.impl.gl.attribute.GlVertexFormat;
 import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
 import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexEncoder;
 import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexLayout;
-import org.embeddedt.embeddium.impl.lwjgl2.MemoryUtil;
 
 import java.util.Map;
 
 import static com.ventooth.beddium.modules.TerrainRendering.vertex.CompatibleChunkVertex.encodeDrawParameters;
 import static com.ventooth.beddium.modules.TerrainRendering.vertex.CompatibleChunkVertex.encodeLightRPLE;
 import static com.ventooth.beddium.modules.TerrainRendering.vertex.CompatibleChunkVertex.encodeTexture;
+import static org.taumc.celeritas.lwjgl.LWJGLServiceProvider.LWJGL;
 
 @SuppressWarnings({
         "PointlessArithmeticExpression",
@@ -78,17 +78,17 @@ final class RPLEChunkVertex implements CompatibleChunkVertex {
 
     // Vert->Native
     private static void encode(long ptr, Material material, RPLEChunkVertex.Vertex vertex, int sectionIndex) {
-        MemoryUtil.memPutFloat(ptr + 0, vertex.x);
-        MemoryUtil.memPutFloat(ptr + 4, vertex.y);
-        MemoryUtil.memPutFloat(ptr + 8, vertex.z);
-        MemoryUtil.memPutInt(ptr + 12, vertex.color);
-        MemoryUtil.memPutFloat(ptr + 16, encodeTexture(vertex.u));
-        MemoryUtil.memPutFloat(ptr + 20, encodeTexture(vertex.v));
+        LWJGL.memPutFloat(ptr + 0, vertex.x);
+        LWJGL.memPutFloat(ptr + 4, vertex.y);
+        LWJGL.memPutFloat(ptr + 8, vertex.z);
+        LWJGL.memPutInt(ptr + 12, vertex.color);
+        LWJGL.memPutFloat(ptr + 16, encodeTexture(vertex.u));
+        LWJGL.memPutFloat(ptr + 20, encodeTexture(vertex.v));
 
-        MemoryUtil.memPutInt(ptr + 24, (encodeDrawParameters(material, sectionIndex) << 0) | (encodeLightRPLE(vertex.rple$lightR) << 16));
+        LWJGL.memPutInt(ptr + 24, (encodeDrawParameters(material, sectionIndex) << 0) | (encodeLightRPLE(vertex.rple$lightR) << 16));
         // TODO: Pack both of these bad bois into a single value, they range from 0 to 240 anyway!
-        MemoryUtil.memPutInt(ptr + 28, encodeLightRPLE(vertex.rple$lightG) << 16);
-        MemoryUtil.memPutInt(ptr + 32, encodeLightRPLE(vertex.rple$lightB) << 16);
+        LWJGL.memPutInt(ptr + 28, encodeLightRPLE(vertex.rple$lightG) << 16);
+        LWJGL.memPutInt(ptr + 32, encodeLightRPLE(vertex.rple$lightB) << 16);
     }
 
     @Override

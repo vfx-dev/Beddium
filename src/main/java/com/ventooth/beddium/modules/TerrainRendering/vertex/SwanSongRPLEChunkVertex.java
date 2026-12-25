@@ -39,7 +39,8 @@ import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexLayout
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL20;
-import org.embeddedt.embeddium.impl.lwjgl2.MemoryUtil;
+
+import static org.taumc.celeritas.lwjgl.LWJGLServiceProvider.LWJGL;
 
 @SuppressWarnings("PointlessArithmeticExpression")
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
@@ -113,35 +114,35 @@ final class SwanSongRPLEChunkVertex implements CompatibleChunkVertex {
     @SuppressWarnings("unused")
     private static void encode(long ptr, Material material, Vertex vertex, int sectionIndex) {
         // TODO: [SWAN_SONG] Move translation math to shader? Figure out how Iris does it?
-        MemoryUtil.memPutFloat(ptr + 0, vertex.x + (LocalSectionIndex.unpackX(sectionIndex) * MegaChunkMetadata.BLOCKS_PER_WR_EDGE_FLOAT));
-        MemoryUtil.memPutFloat(ptr + 4, vertex.y + (LocalSectionIndex.unpackY(sectionIndex) * MegaChunkMetadata.BLOCKS_PER_WR_EDGE_FLOAT));
-        MemoryUtil.memPutFloat(ptr + 8, vertex.z + (LocalSectionIndex.unpackZ(sectionIndex) * MegaChunkMetadata.BLOCKS_PER_WR_EDGE_FLOAT));
+        LWJGL.memPutFloat(ptr + 0, vertex.x + (LocalSectionIndex.unpackX(sectionIndex) * MegaChunkMetadata.BLOCKS_PER_WR_EDGE_FLOAT));
+        LWJGL.memPutFloat(ptr + 4, vertex.y + (LocalSectionIndex.unpackY(sectionIndex) * MegaChunkMetadata.BLOCKS_PER_WR_EDGE_FLOAT));
+        LWJGL.memPutFloat(ptr + 8, vertex.z + (LocalSectionIndex.unpackZ(sectionIndex) * MegaChunkMetadata.BLOCKS_PER_WR_EDGE_FLOAT));
 
-        MemoryUtil.memPutFloat(ptr + 12, vertex.u);
-        MemoryUtil.memPutFloat(ptr + 16, vertex.v);
+        LWJGL.memPutFloat(ptr + 12, vertex.u);
+        LWJGL.memPutFloat(ptr + 16, vertex.v);
 
-        MemoryUtil.memPutInt(ptr + 20, vertex.color); // 4 bytes
-        MemoryUtil.memPutInt(ptr + 24, vertex.rple$lightR); // 2 shorts
+        LWJGL.memPutInt(ptr + 20, vertex.color); // 4 bytes
+        LWJGL.memPutInt(ptr + 24, vertex.rple$lightR); // 2 shorts
 
-        MemoryUtil.memPutInt(ptr + 28, vertex.entityData);  // 2 shorts
-        MemoryUtil.memPutInt(ptr + 32, vertex.entityData2); // 2 shorts
+        LWJGL.memPutInt(ptr + 28, vertex.entityData);  // 2 shorts
+        LWJGL.memPutInt(ptr + 32, vertex.entityData2); // 2 shorts
 
-        MemoryUtil.memPutFloat(ptr + 36, vertex.normalX);
-        MemoryUtil.memPutFloat(ptr + 40, vertex.normalY);
-        MemoryUtil.memPutFloat(ptr + 44, vertex.normalZ);
+        LWJGL.memPutFloat(ptr + 36, vertex.normalX);
+        LWJGL.memPutFloat(ptr + 40, vertex.normalY);
+        LWJGL.memPutFloat(ptr + 44, vertex.normalZ);
 
-        MemoryUtil.memPutFloat(ptr + 48, vertex.tangentX);
-        MemoryUtil.memPutFloat(ptr + 52, vertex.tangentY);
-        MemoryUtil.memPutFloat(ptr + 56, vertex.tangentZ);
-        MemoryUtil.memPutFloat(ptr + 60, vertex.tangentW);
+        LWJGL.memPutFloat(ptr + 48, vertex.tangentX);
+        LWJGL.memPutFloat(ptr + 52, vertex.tangentY);
+        LWJGL.memPutFloat(ptr + 56, vertex.tangentZ);
+        LWJGL.memPutFloat(ptr + 60, vertex.tangentW);
 
-        MemoryUtil.memPutFloat(ptr + 64, vertex.midTextureU);
-        MemoryUtil.memPutFloat(ptr + 68, vertex.midTextureV);
-        MemoryUtil.memPutFloat(ptr + 72, vertex.edgeTextureU);
-        MemoryUtil.memPutFloat(ptr + 76, vertex.edgeTextureV);
+        LWJGL.memPutFloat(ptr + 64, vertex.midTextureU);
+        LWJGL.memPutFloat(ptr + 68, vertex.midTextureV);
+        LWJGL.memPutFloat(ptr + 72, vertex.edgeTextureU);
+        LWJGL.memPutFloat(ptr + 76, vertex.edgeTextureV);
 
-        MemoryUtil.memPutInt(ptr + 80, vertex.rple$lightG); // 2 shorts
-        MemoryUtil.memPutInt(ptr + 84, vertex.rple$lightB); // 2 shorts
+        LWJGL.memPutInt(ptr + 80, vertex.rple$lightG); // 2 shorts
+        LWJGL.memPutInt(ptr + 84, vertex.rple$lightB); // 2 shorts
     }
 
     private static void bindLegacyAttribute(GlVertexAttributeBinding attrib) {

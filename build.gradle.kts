@@ -74,7 +74,8 @@ tasks.processResources {
 }
 
 repositories {
-    exclusive(mavenpattern(), "com.falsepattern", "org.embeddedt.celeritas")
+    exclusive(mavenpattern(), "com.falsepattern")
+    exclusive(maven("taumcMirror", "https://mvn.falsepattern.com/taumc"), "org.embeddedt.celeritas")
     exclusive(mega(), "mega")
     exclusive(venmaven(), "com.ventooth")
     cursemavenEX()
@@ -86,8 +87,8 @@ dependencies {
     compileOnlyApi("org.joml:joml:1.10.8")
     compileOnlyApi("it.unimi.dsi:fastutil:8.5.16")
 
-    compileOnlyApi("org.embeddedt.celeritas:celeritas-common:2.6.0-dev.3+beddium")
-    shadowImplementation("org.embeddedt.celeritas:celeritas-common:2.6.0-dev.3+beddium") {
+    compileOnlyApi("org.embeddedt.celeritas:celeritas-common:2.6.0-dev.3:downgraded-8")
+    shadowImplementation("org.embeddedt.celeritas:celeritas-common:2.6.0-dev.3:downgraded-8") {
         excludeDeps()
     }
 
