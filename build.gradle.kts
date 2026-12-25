@@ -82,7 +82,7 @@ repositories {
 }
 
 dependencies {
-    apiSplit("com.falsepattern:falsepatternlib-mc1.7.10:1.9.0")
+    apiSplit("com.falsepattern:falsepatternlib-mc1.7.10:1.12.2")
 
     compileOnlyApi("org.joml:joml:1.10.8")
     compileOnlyApi("it.unimi.dsi:fastutil:8.5.16")
@@ -95,7 +95,7 @@ dependencies {
     compileOnly("mega:megatraceservice:1.3.0")
     compileOnly("mega:fluidlogged-mc1.7.10:0.1.2:api")
 
-    devOnlyNonPublishable("com.ventooth:swansong-mc1.7.10:1.2.5:dev")
+    devOnlyNonPublishable("com.ventooth:swansong-mc1.7.10:1.3.7:dev")
 
     // netherlicious-3.2.8.jar
     compileOnly(deobfCurse("netherlicious-385860:4363437"))
